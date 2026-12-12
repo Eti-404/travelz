@@ -1,0 +1,399 @@
+/**
+ * Travel-Z Visa Admin Stylesheet
+ * 100% English, Clean Native WordPress Layout
+ */
+
+/* Post Edit Screen Enhancements for travelz_visa */
+body.post-type-travelz_visa #titlediv #title {
+    padding: 10px 14px;
+    font-size: 18px;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: border-color 0.2s;
+    font-weight: 600;
+}
+
+body.post-type-travelz_visa #titlediv #title:focus {
+    border-color: #0ebac5;
+    box-shadow: 0 0 0 1px #0ebac5;
+}
+
+/* Make meta boxes clean open cards without awkward collapsers */
+body.post-type-travelz_visa .postbox {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    margin-bottom: 22px;
+}
+
+body.post-type-travelz_visa .postbox .postbox-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 12px 18px;
+    background: #ffffff;
+}
+
+body.post-type-travelz_visa .postbox .postbox-header .handle-actions,
+body.post-type-travelz_visa .postbox .postbox-header .handle-order-higher,
+body.post-type-travelz_visa .postbox .postbox-header .handle-order-lower,
+body.post-type-travelz_visa .postbox .postbox-header .handlediv {
+    display: none; /* Keep sections always open and clean */
+}
+
+body.post-type-travelz_visa .postbox .postbox-header .hndle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: default;
+}
+
+body.post-type-travelz_visa .postbox .inside {
+    padding: 18px 20px;
+}
+
+.travelz-meta-field-group {
+    padding: 4px 0;
+}
+
+.travelz-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.travelz-col-6 {
+    flex: 1 1 calc(50% - 16px);
+    min-width: 250px;
+}
+
+.travelz-col-12 {
+    flex: 1 1 100%;
+}
+
+.travelz-meta-row label {
+    display: block;
+    margin-bottom: 5px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.travelz-meta-row input[type="text"],
+.travelz-meta-row select,
+.travelz-meta-row textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.travelz-meta-row input[type="text"]:focus,
+.travelz-meta-row select:focus,
+.travelz-meta-row textarea:focus {
+    border-color: #0ebac5;
+    box-shadow: 0 0 0 1px #0ebac5;
+}
+
+/* Fees Table */
+.travelz-fees-wrapper {
+    margin-top: 15px;
+}
+
+.travelz-fees-table {
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.travelz-fees-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #334155;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.travelz-fees-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+}
+
+.travelz-fees-table input[type="text"] {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+/* =========================================================
+   Admin Action Buttons & Dashicons Alignment Engine
+   ========================================================= */
+
+/* All primary and secondary buttons in Travel-Z admin */
+.post-type-travelz_visa .button,
+.travelz-settings-wrap .button,
+#travelz-add-fee-btn,
+#travelz-add-faq-btn,
+#travelz_upload_pdf_btn,
+#travelz_upload_flag_btn,
+#travelz_upload_hero_bg_btn,
+.travelz-btn-with-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    vertical-align: middle !important;
+    border-radius: 5px !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+}
+
+/* Secondary Action Buttons (Add Fee, Add FAQ, Upload PDF, Upload Hero) */
+#travelz-add-fee-btn,
+#travelz-add-faq-btn,
+#travelz_upload_pdf_btn,
+#travelz_upload_hero_bg_btn {
+    background: #ffffff !important;
+    border: 1px solid #0ebac5 !important;
+    color: #0ebac5 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+#travelz-add-fee-btn:hover,
+#travelz-add-faq-btn:hover,
+#travelz_upload_pdf_btn:hover,
+#travelz_upload_hero_bg_btn:hover {
+    background: #0ebac5 !important;
+    border-color: #0aa2ac !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(14, 186, 197, 0.25) !important;
+}
+
+#travelz_upload_flag_btn {
+    padding: 0 10px !important;
+    min-width: 34px !important;
+    width: 34px !important;
+}
+
+/* Ensure all dashicons inside buttons are perfectly centered with text */
+.post-type-travelz_visa .button .dashicons,
+.travelz-settings-wrap .button .dashicons,
+#travelz-add-fee-btn .dashicons,
+#travelz-add-faq-btn .dashicons,
+#travelz_upload_pdf_btn .dashicons,
+#travelz_upload_flag_btn .dashicons,
+#travelz_upload_hero_bg_btn .dashicons {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+    color: inherit !important;
+}
+
+/* Delete / Trash action buttons in repeaters */
+.travelz-remove-fee-btn,
+.travelz-remove-faq-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 5px !important;
+    background: #fff5f5 !important;
+    color: #ef4444 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.travelz-remove-fee-btn:hover,
+.travelz-remove-faq-btn:hover {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.travelz-remove-fee-btn .dashicons,
+.travelz-remove-faq-btn .dashicons {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    color: inherit !important;
+}
+
+/* Row containers for uploaders to prevent squishing */
+.travelz-pdf-uploader-row,
+.travelz-flag-uploader-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 6px !important;
+    width: 100% !important;
+}
+
+.travelz-pdf-uploader-row input[type="text"],
+.travelz-flag-uploader-row input[type="text"] {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    box-sizing: border-box !important;
+}
+
+.travelz-pdf-uploader-row .button,
+.travelz-flag-uploader-row .button {
+    flex-shrink: 0 !important;
+    height: 34px !important;
+    white-space: nowrap !important;
+}
+
+/* Settings Page */
+.travelz-settings-wrap {
+    max-width: 1200px;
+    margin-top: 20px;
+}
+
+.travelz-settings-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .travelz-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.travelz-admin-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.travelz-admin-card h2,
+.travelz-admin-card h3 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 18px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+.travelz-admin-card code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #0284c7;
+}
+
+/* =========================================================
+   Region Filter Order (Settings page)
+   ========================================================= */
+.travelz-region-order {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 520px;
+}
+
+.travelz-region-order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: move;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.travelz-region-order-item:hover {
+    border-color: #0ebac5;
+}
+
+.travelz-region-order-item.ui-sortable-helper {
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    border-color: #0ebac5;
+}
+
+.travelz-drag-handle {
+    color: #94a3b8;
+}
+
+.travelz-region-order-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.travelz-region-order-count {
+    font-size: 12px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.travelz-region-order-count.is-empty {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.travelz-region-order-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 2px;
+}
+
+.travelz-region-order-actions .button-link {
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.travelz-region-order-actions .button-link:hover,
+.travelz-region-order-actions .button-link:focus {
+    color: #0ebac5;
+    background: #e6f9fa;
+}
+
+.travelz-region-order-item:first-child .travelz-move-up,
+.travelz-region-order-item:last-child .travelz-move-down {
+    visibility: hidden;
+}
+
+.travelz-region-order-placeholder {
+    height: 42px;
+    margin: 0 0 8px;
+    border: 2px dashed #0ebac5;
+    border-radius: 8px;
+    background: #f0fdfe;
+}
