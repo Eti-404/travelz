@@ -1,0 +1,148 @@
+// WPCode ID: 215104 | Title: Global Page Transition Preloader | Status: publish
+<!-- TravelZ Fast Page Preloader (CSS অ্যানিমেশন — বাইরের কোনো ফাইল লাগে না, সঙ্গে সঙ্গে দেখা যায়) -->
+<div id="tz-global-preloader" aria-hidden="true">
+  <div class="tz-plane-loader">
+    <span class="tz-orbit">
+      <span class="tz-trail"></span>
+      <svg class="tz-plane" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+    </span>
+  </div>
+</div>
+
+<style>
+  #tz-global-preloader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 99999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    pointer-events: all;
+    /* JavaScript কোনো কারণে না চললেও ২.৫ সেকেন্ড পর নিজে থেকেই সরে যাবে */
+    animation: tzPreloaderAutoHide 0.4s ease 2.5s forwards;
+  }
+
+  /* ঘুরতে থাকা বিমান আর তার পেছনে ডট-ডট পথ */
+  .tz-plane-loader {
+    position: relative;
+    width: 96px;
+    height: 96px;
+  }
+  .tz-orbit {
+    position: absolute;
+    inset: 0;
+    animation: tzOrbit 1.3s linear infinite;
+  }
+  .tz-trail {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 5px dotted #F27E20;
+    -webkit-mask: conic-gradient(from 0deg, transparent 0deg, transparent 150deg, #000 340deg, transparent 350deg);
+    mask: conic-gradient(from 0deg, transparent 0deg, transparent 150deg, #000 340deg, transparent 350deg);
+  }
+  .tz-plane {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    fill: #F27E20;
+    transform: rotate(90deg);
+    filter: drop-shadow(0 2px 3px rgba(242, 126, 32, 0.35));
+  }
+  @keyframes tzOrbit {
+    to { transform: rotate(360deg); }
+  }
+
+  #tz-global-preloader.tz-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    animation: none;
+  }
+
+  /* লিংকে ক্লিক করলে আবার দেখানোর সময় */
+  #tz-global-preloader.tz-show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    animation: tzPreloaderAutoHide 0.4s ease 6s forwards;
+  }
+
+  @keyframes tzPreloaderAutoHide {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tz-global-preloader { transition: none; }
+    .tz-orbit { animation-duration: 3s; }
+  }
+</style>
+
+<script data-no-optimize="1">
+(function() {
+  var preloader = document.getElementById("tz-global-preloader");
+  if (!preloader) return;
+
+  function hidePreloader() {
+    preloader.classList.remove("tz-show");
+    preloader.classList.add("tz-hidden");
+  }
+
+  // পেজের HTML তৈরি হওয়ামাত্র সরিয়ে দেওয়া (ছবি/ফন্ট লোডের অপেক্ষা নয়)
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hidePreloader);
+  } else {
+    hidePreloader();
+  }
+
+  // ব্রাউজারের Back বাটনে ফিরে এলে
+  window.addEventListener("pageshow", function(event) {
+    if (event.persisted) hidePreloader();
+  });
+
+  // অন্য পেজে যাওয়ার লিংকে ক্লিক করলে ট্রানজিশন হিসেবে আবার দেখানো
+  document.addEventListener("click", function(e) {
+    var link = e.target.closest ? e.target.closest("a") : null;
+    if (!link) return;
+
+    var href = link.getAttribute("href");
+    var target = link.getAttribute("target");
+
+    if (
+      !href ||
+      href.charAt(0) === "#" ||
+      href.indexOf("javascript:") === 0 ||
+      href.indexOf("tel:") === 0 ||
+      href.indexOf("mailto:") === 0 ||
+      target === "_blank" ||
+      e.ctrlKey || e.metaKey || e.shiftKey
+    ) {
+      return;
+    }
+
+    var targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.origin);
+    } catch (err) {
+      return;
+    }
+    if (targetUrl.origin !== window.location.origin || targetUrl.pathname === window.location.pathname) return;
+
+    // অন্য স্ক্রিপ্ট (যেমন মোবাইল মেনুর dropdown আইকন) নেভিগেশন আটকালে দেখাবে না
+    setTimeout(function() {
+      if (e.defaultPrevented) return;
+      preloader.classList.remove("tz-hidden");
+      preloader.classList.add("tz-show");
+    }, 0);
+  });
+})();
+</script>

@@ -1,0 +1,22 @@
+// WPCode ID: 4361 | Title: Polices to Policy | Status: publish
+(function () {
+  function renamePoliciesToPolicy() {
+    document.querySelectorAll('a[href="#tf-tour-policies"]').forEach(function (a) {
+      var current = (a.textContent || a.innerText || "").replace(/\s+/g, " ").trim();
+      if (/^policies$/i.test(current)) a.textContent = "Policy";
+    });
+  }
+
+  // Run once on load
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renamePoliciesToPolicy);
+  } else {
+    renamePoliciesToPolicy();
+  }
+
+  // Run again if the DOM updates (AJAX/tab re-render)
+  new MutationObserver(renamePoliciesToPolicy).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();

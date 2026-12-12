@@ -1,0 +1,40 @@
+// WPCode ID: 215564 | Title: TravelZ - Language switcher in mobile menu | Status: publish
+<!-- Moves the GTranslate switcher from the header (hidden on tablet/phone) into the visible mobile menu, and back on large screens. -->
+<style>
+.tz-gt-mobile{list-style:none;margin:10px 0 0!important;padding:16px 15px 10px!important;border-top:1px solid #e5e7eb}
+.tz-gt-mobile .tz-gt-label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin:0 0 8px 2px}
+.tz-gt-mobile .gtranslate_wrapper{display:block}
+.tz-gt-mobile .gtranslate_wrapper .gt_switcher{width:100%!important;min-width:0!important}
+.tz-gt-mobile .gtranslate_wrapper .gt_switcher a{display:block!important}
+.tz-gt-mobile .gtranslate_wrapper .gt_switcher .gt_selected a{width:auto!important}
+.tz-gt-mobile .gtranslate_wrapper .gt_switcher .gt_option{position:static!important;width:auto!important;min-width:0!important;margin-top:8px!important;box-shadow:0 6px 18px rgba(15,23,42,.12)!important;border:1px solid #eef2f7!important}
+</style>
+<script>
+(function(){
+  function visibleMenu(){
+    var uls=document.querySelectorAll('.ekit-template-content-header ul.elementskit-navbar-nav');
+    for(var i=0;i<uls.length;i++){if(uls[i].getClientRects().length)return uls[i];}
+    return null;
+  }
+  function run(){
+    var wrap=document.querySelector('.gtranslate_wrapper');
+    if(!wrap)return;
+    var home=wrap.parentNode, mq=window.matchMedia('(max-width:1024px)'), li=null, t=null;
+    function place(){
+      if(mq.matches){
+        if(li&&li.parentNode)li.parentNode.removeChild(li);
+        var menu=visibleMenu(); if(!menu)return;
+        if(!li){li=document.createElement('li');li.className='menu-item tz-gt-mobile';li.innerHTML='<span class="tz-gt-label">Language</span>';}
+        menu.appendChild(li);
+        if(wrap.parentNode!==li)li.appendChild(wrap);
+      }else{
+        if(wrap.parentNode!==home)home.appendChild(wrap);
+        if(li&&li.parentNode)li.parentNode.removeChild(li);
+      }
+    }
+    place();
+    window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(place,250);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
