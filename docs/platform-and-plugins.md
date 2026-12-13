@@ -2,7 +2,7 @@
 
 ## Environment
 - Site URL: https://travelz.com.bd
-- WordPress: 7.2 | PHP: 8.3.37 (Hostinger + LiteSpeed Cache)
+- WordPress: 7.2 | Cache: LiteSpeed Cache
 - Front page: static page (`page_on_front = 20`)
 - Currency: `BDT`
 
