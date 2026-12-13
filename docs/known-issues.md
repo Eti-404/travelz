@@ -1,18 +1,17 @@
-# Known Issues & Cleanup Backlog — TravelZ
+# Known Issues and Cleanup - TravelZ
 
-1. **Public Preview & Typo Items**
-   - Homepage H2 heading has typo `"Our Partners & Affliation"` (missing `i` in `Affiliation`).
-   - Country URL slug `/ethopia-visa/` has typo (`ethopia` vs `ethiopia`).
-   - Menu names carry typos (`Primary Manu`, `Countries For Visa Proccessing`).
-   - `/footer-redesign-preview/` (`ID 215225`) is publicly published.
-   - Duplicate/similar holiday URLs exist in homepage links (`/holiday-package/` and `/holiday-packages/`).
+1. **Small frontend typos and test pages**
+   - Homepage H2 says "Our Partners & Affliation" (missing `i` in `Affiliation`).
+   - Ethiopia visa page slug is `/ethopia-visa/`.
+   - Admin menu names have typos (`Primary Manu`, `Countries For Visa Proccessing`).
+   - `/footer-redesign-preview/` (ID 215225) is still published publicly.
+   - Homepage links to both `/holiday-package/` and `/holiday-packages/`.
 
-2. **Plugin Version Sync**
-   - `travel-z-visa` runs `v1.0.11` in production while `kamrulhasan2/travel-z-visa` repo is at `v1.0.10`.
-   - `Eti-404/TravelZ--Maldives` is still at `v1.0.1`, whereas live production runs `v1.2.5` (from `kamrulhasan2/TravelZ--Maldives` with WooCommerce order sync & Concierge Support Email).
+2. **Plugin version sync**
+   - Production runs `travel-z-visa` v1.0.11 while the tracked snapshot in `plugins/travel-z-visa/` is v1.0.10.
 
-3. **Legacy Tourfic Data Alongside Custom Plugins**
-   - Database retains Tourfic CPTs (`tf_tours`, `tf_hotel`, `tf_room`, `tf_email_templates`, `tf_template_builder`, `tf-*` pages) alongside custom WPCode overrides (`4403`, `4509`) and the 3 custom TravelZ plugins.
+3. **Legacy Tourfic data**
+   - Tourfic CPTs (`tf_tours`, `tf_hotel`, `tf_room`, `tf_email_templates`, `tf_template_builder`, and `tf-*` utility pages) are still in the database alongside the custom TravelZ plugins and WPCode text tweaks (`4403`, `4509`).
 
-4. **Draft & Unused Assets**
-   - 5 draft pages (`Test Destinations Draft`, 2x `Our Services`, `A Visa page sample design`), 3 draft WPCode snippets (`Tour product single page`, `Embedpress tool hidden`, etc.), and inactive `MetaSlider`.
+4. **Drafts and inactive plugins**
+   - 5 draft pages (`Test Destinations Draft`, two `Our Services` drafts, `A Visa page sample design`), 3 draft WPCode snippets, and inactive `MetaSlider`.

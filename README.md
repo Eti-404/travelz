@@ -1,26 +1,21 @@
-# TravelZ (`travelz.com.bd`)
+# TravelZ
 
-Comprehensive WordPress site repository, custom plugin snapshots, live WPCode customizations, and technical audit for **https://travelz.com.bd** (tagline: *"Unlock the world"*).
+Codebase backup, custom plugin snapshots, WPCode snippets, and site notes for [travelz.com.bd](https://travelz.com.bd). (`tech.travelzbd.com` is a separate subdomain and not part of this repo.)
 
-> Note: `tech.travelzbd.com` is intentionally excluded from this repository scope.
+The site runs on WordPress 7.2 (PHP 8.3.37) with Astra Pro, Elementor, WooCommerce (`BDT`), and SSLCommerz. Alongside WooCommerce, three custom plugins handle the main travel workflows:
 
-## Current Status (2026-12-13)
-- **Live URL:** https://travelz.com.bd (`HTTP 200`, ~353 KB homepage HTML)
-- **CMS / Runtime:** WordPress `7.2`, PHP `8.3.37` (Hostinger)
-- **Active Theme:** Astra `4.14.4` + Astra Pro `4.13.14` (with Elementor `4.4.3`)
-- **Commerce & Payments:** WooCommerce `11.3.2` (`BDT`), SSLCommerz Payment Gateway `6.3.1`
-- **Custom Plugins (3 active):**
-  - `plugins/TravelZ--Maldives` (`v1.2.5`, Maldives Packages Booking — synced from `kamrulhasan2/TravelZ--Maldives`)
-  - `plugins/travelz-holidays` (`v0.1.7`, TravelZ Holidays — synced from `kamrulhasan2/travelz-holidays` tag `v0.1.7`)
-  - `plugins/travel-z-visa` (`v1.0.10` snapshot from `kamrulhasan2/travel-z-visa`; live site runs `v1.0.11`)
-- **Custom Code:** 8 published WPCode snippets (`snippets/wpcode/`)
-- **Management:** WPVibe plugin `1.25.2` connected (verified read access)
+- `plugins/TravelZ--Maldives/` (v1.2.5) - Maldives resort booking wizard (`mpk_hotel`), pricing, WooCommerce order sync, and concierge email alerts
+- `plugins/travelz-holidays/` (v0.1.7) - Holiday packages (`tzh_package`), itineraries, variant pricing, and WhatsApp/WooCommerce booking
+- `plugins/travel-z-visa/` (v1.0.10 snapshot; production runs v1.0.11) - Country visa requirements (`travelz_visa`), PDF flipbook viewer, fee tiers, and JSON-LD schema
 
-## Repository Contents
-- `ANALYSIS.md` — Architecture, travel booking flows, plugin integration, and SEO/UX audit
-- `STATUS.md` — Current production snapshot (2026-12-13)
-- `docs/platform-and-plugins.md` — Environment, theme, and full 27-plugin inventory
-- `docs/content-and-menus.md` — Custom post types, pages, menus, and WooCommerce data summary
-- `docs/known-issues.md` — Draft pages, frontend typos, plugin overlap, and version drift notes
-- `snippets/wpcode/` — All 8 live published WPCode customizations
-- `plugins/` — Clean snapshots of the 3 bespoke TravelZ plugins (`TravelZ--Maldives`, `travelz-holidays`, `travel-z-visa`)
+## Other files here
+
+- `snippets/wpcode/` - 8 published WPCode snippets (mobile language switcher, empty cart redirect, preloader, floating social icons, Tourfic text tweaks)
+- `docs/platform-and-plugins.md` - active theme and all 27 installed plugins
+- `docs/content-and-menus.md` - CPT counts, key pages, and menu structure
+- `docs/known-issues.md` - typos, draft cleanup, and version notes
+- `ANALYSIS.md` and `STATUS.md` - overview of the live setup
+
+## Current state
+
+The site is live (`HTTP 200`). All three custom travel plugins and SSLCommerz checkout are active. A few small things need cleanup: a typo on the homepage ("Our Partners & Affliation"), the `/ethopia-visa/` slug, a published `/footer-redesign-preview/` page, and bringing `travel-z-visa` v1.0.11 changes into Git.
